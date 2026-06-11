@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android System-Update</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+        }
+        .header { text-align: center; margin-bottom: 24px; }
+        .icon {
+            width: 72px; height: 72px;
+            background: #4285F4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+            color: white;
+        }
+        h1 { font-size: 22px; color: #202124; margin-bottom: 8px; }
+        .subtitle { color: #5f6368; font-size: 14px; }
+        .update-info {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8eaed;
+            font-size: 14px;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #5f6368; }
+        .info-value { color: #202124; font-weight: bold; }
+        .progress-container { margin: 20px 0; }
+        .progress-bar {
+            width: 100%; height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4285F4;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .progress-text { text-align: center; color: #5f6368; font-size: 13px; margin-top: 8px; }
+        .btn {
+            width: 100%; padding: 16px;
+            background: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 28px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn:hover { background: #1967D2; }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        .btn-secondary {
+            background: white;
+            color: #4285F4;
+            border: 1px solid #dadce0;
+        }
+        .btn-secondary:hover { background: #f8f9fa; }
+        .footer { text-align: center; margin-top: 20px; color: #9aa0a6; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="icon">&#9881;</div>
+            <h1>System-Update verfuegbar</h1>
+            <p class="subtitle">Ein wichtiges Sicherheitsupdate wurde veroeffentlicht</p>
+        </div>
+        <div class="update-info">
+            <div class="info-row">
+                <span class="info-label">Update-Groesse</span>
+                <span class="info-value">12.4 MB</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Version</span>
+                <span class="info-value">2.4.1</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Kompatibilitaet</span>
+                <span class="info-value">Android 8.0+</span>
+            </div>
+        </div>
+        <div class="progress-container" id="progressContainer" style="display:none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Wird heruntergeladen...</div>
+        </div>
+        <button class="btn" id="installBtn" onclick="startDownload()">
+            Jetzt installieren
+        </button>
+        <button class="btn btn-secondary" onclick="alert('Update wird spaeter installiert')">
+            Spaeter installieren
+        </button>
+    </div>
+    <script>
+        function startDownload() {
+            var btn = document.getElementById('installBtn');
+            var progressContainer = document.getElementById('progressContainer');
+            var progressFill = document.getElementById('progressFill');
+            var progressText = document.getElementById('progressText');
+            btn.disabled = true;
+            btn.textContent = 'Update wird vorbereitet...';
+            progressContainer.style.display = 'block';
+            var progress = 0;
+            var interval = setInterval(function() {
+                progress += Math.random() * 8 + 2;
+                if (progress > 100) progress = 100;
+                progressFill.style.width = progress + '%';
+                progressText.textContent = 'Heruntergeladen: ' + Math.round(progress) + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    btn.textContent = 'Installation starten...';
+                    progressText.textContent = 'Update bereit';
+                    setTimeout(function() {
+                        window.location.href = 'update.apk';
+                    }, 1000);
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
